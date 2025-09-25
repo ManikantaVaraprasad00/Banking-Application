@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banking Application</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Professional Banking Application</h1>
+    </header>
+    <main>
+        <section id="account-section">
+            <h2>Create Account</h2>
+            <form id="account-form">
+                <label for="account-type">Account Type:</label>
+                <select id="account-type">
+                    <option value="savings">Savings</option>
+                    <option value="fixed-deposit">Fixed Deposit</option>
+                    <option value="current">Current</option>
+                </select>
+                <label for="initial-balance">Initial Balance:</label>
+                <input type="number" id="initial-balance" min="0" step="0.01" required>
+                <button type="submit">Create Account</button>
+            </form>
+            <div id="accounts-list"></div>
+        </section>
+        <section id="transaction-section">
+            <h2>Transactions</h2>
+            <form id="transaction-form">
+                <label for="account-id">Account ID:</label>
+                <input type="text" id="account-id" required>
+                <label for="transaction-type">Type:</label>
+                <select id="transaction-type">
+                    <option value="deposit">Deposit</option>
+                    <option value="withdraw">Withdraw</option>
+                    <option value="transfer">Transfer</option>
+                </select>
+                <label for="amount">Amount:</label>
+                <input type="number" id="amount" min="0.01" step="0.01" required>
+                <label for="to-account" id="to-account-label" style="display:none;">To Account ID:</label>
+                <input type="text" id="to-account" style="display:none;">
+                <button type="submit">Execute</button>
+            </form>
+            <button id="undo-btn">Undo Last Transaction</button>
+        </section>
+        <section id="notifications">
+            <h2>Notifications</h2>
+            <div id="notification-list"></div>
+        </section>
+        <section id="history-section">
+            <h2>Transaction History</h2>
+            <div id="transaction-history"></div>
+        </section>
+        <section id="interest-section">
+            <h2>Calculate Interest</h2>
+            <form id="interest-form">
+                <label for="interest-account-id">Account ID:</label>
+                <input type="text" id="interest-account-id" required>
+                <button type="submit">Calculate Interest</button>
+            </form>
+            <div id="interest-result"></div>
+        </section>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>
